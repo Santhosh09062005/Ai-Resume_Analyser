@@ -1,0 +1,32 @@
+Project Name: AI Resume Analyser
+
+# Problem Statement
+Job seekers often struggle to tailor their resumes to specific job descriptions, leading to low Application Tracking System (ATS) scores and missed interview opportunities. They lack immediate, actionable, and role-specific feedback on how to improve their resumes to increase their chances of getting hired.
+
+# Expected Outcomes
+- An intuitive web application where users can upload their PDF resumes alongside a target company, job title, and job description.
+- Instant, AI-generated feedback that provides an ATS compatibility score.
+- Actionable tips and improvement suggestions tailored specifically to the provided job description, helping candidates optimize their resumes.
+
+# Technologies Used
+- Frontend Framework: React Router v7 (built on React 19)
+- Language: TypeScript
+- Styling: Tailwind CSS v4
+- State Management: Zustand
+- File Processing: react-dropzone (for drag-and-drop uploads), pdfjs-dist (for PDF to image conversion)
+- Backend-as-a-Service (BaaS): Puter.js
+- AI Model: Claude 3.7 Sonnet (via Puter AI)
+- Build Tool: Vite
+
+# How does the project work (Clear Workflow)
+1. Data Input: The user lands on the application and fills out a form detailing their target Company Name, Job Title, and Job Description.
+2. Resume Upload: The user uploads their current resume in PDF format using a drag-and-drop interface.
+3. Pre-processing: The PDF is converted into an image format and both the original PDF and the image are uploaded to Puter's cloud File System (FS).
+4. AI Analysis: The application sends the uploaded resume and the job context (Title, Description) to Puter's AI service (powered by Claude 3.7 Sonnet). The AI evaluates the resume against the job description.
+5. Data Storage: The AI's response (containing the ATS score and detailed feedback) is parsed and stored in Puter's Key-Value (KV) database, associated with a unique session UUID.
+6. Results Display: The user is redirected to a results page (`/resume/:uuid`) where the application fetches the data from the KV store and displays the ATS score, strengths, and actionable improvement tips.
+
+# Necessary Details about the Project
+- Serverless Architecture: The project leverages Puter.js as a comprehensive Backend-as-a-Service, handling file storage, database (KV store), authentication, and AI inference without the need for a dedicated custom backend server.
+- Modern Web Standards: Built using the latest React Router v7 features for optimized data loading and routing.
+- Privacy & Session Management: Uses UUIDs to create unique, shareable links for each resume analysis session.
